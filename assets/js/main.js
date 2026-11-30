@@ -21,7 +21,8 @@
       span.textContent = word;
       each(span, i, words.length);
       el.appendChild(span);
-      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      // Vor einem Gedankenstrich steht ein geschütztes Leerzeichen, damit er nicht an den Zeilenanfang rutscht.
+      if (i < words.length - 1) el.appendChild(document.createTextNode(words[i + 1] === '–' ? ' ' : ' '));
     });
   }
 
@@ -74,7 +75,7 @@
 
   /* ------------------------------------------------ Einblenden beim Scrollen -- */
 
-  var revealTargets = $$('.reveal, [data-lines], [data-words], [data-foot-mark]');
+  var revealTargets = $$('.reveal, .words__stage, [data-lines], [data-words], [data-foot-mark]');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

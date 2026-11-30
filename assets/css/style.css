@@ -458,6 +458,7 @@ button { font: inherit; color: inherit; }
 
 .words { position: relative; height: 320vh; }
 .words__stage {
+  --word: clamp(2.5rem, min(11.4vw, 19vh), 13.5rem);
   position: sticky;
   top: 0;
   height: 100vh;
@@ -465,22 +466,22 @@ button { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--bar-h) var(--gutter) 2rem;
+  padding: var(--bar-h) var(--gutter) max(2rem, 8vh);
   overflow: clip;
 }
 .words__lead {
-  max-width: 22em;
+  max-width: min(22em, calc(100% - var(--word) * 2.6 - 2.5rem));
   margin: 1rem 0 clamp(1.5rem, 4vh, 3.5rem);
   font-size: clamp(1.25rem, 2.1vw, 2rem);
   line-height: 1.3;
 }
+.words__body { position: relative; font-size: var(--word); }
 .words__list { display: flex; flex-direction: column; align-items: flex-start; }
 .word {
   --w: clamp(0, calc((var(--p) - var(--s)) / 0.24), 1);
   position: relative;
   display: block;
   font-weight: 500;
-  font-size: clamp(2.5rem, 11.4vw, 13.5rem);
   line-height: 1;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -505,6 +506,61 @@ button { font: inherit; color: inherit; }
   transform-origin: 0 50%;
   scale: var(--w) 1;
 }
+
+/* Fotos an der Wand neben den drei Worten. Die Maße hängen an der Wortgröße (em),
+   damit sie in jeder Fensterbreite neben "Liebe" und "Können" passen. */
+.words__body .words__photo {
+  --w: clamp(0, calc((var(--p) - var(--s)) / 0.24), 1);
+  position: absolute;
+  right: 0;
+  margin: 0;
+}
+.words__body .words__photo img { filter: grayscale(calc(1 - var(--w))) contrast(1.05); }
+.words__body .words__photo--carmelo {
+  --rot: 1.4deg;
+  --shift: -30px;
+  bottom: 2.3em;
+  width: 2.6em;
+}
+.words__body .words__photo--salon {
+  --rot: -1.1deg;
+  --shift: -24px;
+  top: 2.34em;
+  width: 2.3em;
+}
+.words__body .words__photo figcaption {
+  position: absolute;
+  right: calc(100% + 1.1rem);
+  bottom: 0.35rem;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  rotate: calc(var(--rot) * -1);
+  transform-origin: 100% 100%;
+}
+.words__body .words__photo figcaption span {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.js .words__body .words__photo {
+  opacity: 0;
+  scale: 0.94;
+  transition: transform 0.6s var(--ease), opacity 1s var(--ease) var(--d, 0ms), scale 1.3s var(--ease) var(--d, 0ms);
+}
+.js .words__body .words__photo img {
+  clip-path: inset(0 0 100% 0);
+  transition: filter 0.8s var(--ease), clip-path 1.2s var(--ease) calc(var(--d, 0ms) + 200ms);
+}
+.js .words__stage.is-in .words__photo { opacity: 1; scale: 1; }
+.js .words__stage.is-in .words__photo img { clip-path: inset(0 0 0 0); }
 
 /* ------------------------------------------------------------ Geschichte -- */
 
@@ -575,12 +631,6 @@ button { font: inherit; color: inherit; }
 .frame:hover img { filter: grayscale(0) contrast(1); }
 
 .about__photo-a { --rot: -1.4deg; --shift: -40px; }
-.about__photo-b {
-  --rot: 1.2deg;
-  --shift: -90px;
-  width: 86%;
-  margin: clamp(3rem, 6vw, 6rem) 0 0 auto;
-}
 
 .frame--print {
   --rot: -2.4deg;
@@ -673,9 +723,10 @@ button { font: inherit; color: inherit; }
   display: grid;
   grid-template-columns: repeat(4, auto);
   justify-content: space-between;
-  gap: 0.4em clamp(1rem, 3vw, 3rem);
+  gap: 0.4em 1.1em;
   margin-top: clamp(4rem, 9vw, 9rem);
-  font-size: clamp(1.45rem, 3.9vw, 4.1rem);
+  /* So gewählt, dass vier Namen samt Abstand auch in der maximalen Seitenbreite nebeneinander passen. */
+  font-size: clamp(1.45rem, 3.6vw, 3.35rem);
   line-height: 1.1;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -684,6 +735,7 @@ button { font: inherit; color: inherit; }
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
   white-space: nowrap;
+  min-width: max-content;
   cursor: default;
 }
 .js .names li {
@@ -875,6 +927,26 @@ button { font: inherit; color: inherit; }
   letter-spacing: -0.03em;
   color: var(--gold);
 }
+.stars {
+  display: flex;
+  gap: 0.3em;
+  margin-bottom: 1rem;
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  color: var(--gold);
+}
+.stars svg { width: 1em; height: 1em; fill: currentColor; }
+.js .stars svg {
+  opacity: 0;
+  scale: 0.3;
+  rotate: -40deg;
+  transition: opacity 0.6s var(--ease), scale 0.8s var(--ease), rotate 0.8s var(--ease);
+  transition-delay: 300ms;
+}
+.js .stars svg:nth-child(2) { transition-delay: 420ms; }
+.js .stars svg:nth-child(3) { transition-delay: 540ms; }
+.js .stars svg:nth-child(4) { transition-delay: 660ms; }
+.js .stars svg:nth-child(5) { transition-delay: 780ms; }
+.js .rating__inner.is-in .stars svg { opacity: 1; scale: 1; rotate: 0deg; }
 .rating__text { max-width: 22em; font-size: clamp(1.1rem, 1.6vw, 1.5rem); line-height: 1.4; }
 .rating__text a { text-decoration-color: var(--gold); text-underline-offset: 0.3em; text-decoration-thickness: 2px; }
 
@@ -1058,6 +1130,11 @@ button { font: inherit; color: inherit; }
 
 /* ---------------------------------------------------------------- Mobil -- */
 
+/* Niedrige Fenster: Worte etwas kleiner, damit das Foto neben "Können" ganz zu sehen ist. */
+@media (min-width: 52.01rem) and (max-height: 720px) {
+  .words__stage { --word: clamp(2.5rem, min(11.4vw, 17vh), 13.5rem); }
+}
+
 @media (max-width: 62rem) {
   .bar__nav { display: none; }
   .bar__cta { margin-left: auto; }
@@ -1072,6 +1149,21 @@ button { font: inherit; color: inherit; }
   .hero__buttons { flex-wrap: wrap; gap: 1rem 1.4rem; }
 
   .words { height: 280vh; }
+  .words__lead { max-width: 22em; }
+  .words__body { --ph: min(calc((100vw - 2 * var(--gutter)) * 0.64), 27svh); }
+  .words__body .words__photo--carmelo {
+    position: relative;
+    bottom: auto;
+    width: 100%;
+    margin-bottom: 1.1rem;
+  }
+  .words__body .words__photo--carmelo img { height: var(--ph); object-fit: cover; object-position: 50% 35%; }
+  .words__body .words__photo--salon {
+    top: calc(var(--ph) - 5vw);
+    right: 4%;
+    width: 38vw;
+  }
+  .words__body .words__photo figcaption { display: none; }
 
   .about__grid,
   .family__grid,
@@ -1081,7 +1173,6 @@ button { font: inherit; color: inherit; }
 
   .about__year { margin-bottom: 2rem; }
   .about__photo-a { margin-bottom: 1rem; }
-  .about__photo-b { width: 92%; }
 
   .family__photo { width: min(78%, 22rem); }
   .values { grid-template-columns: 1fr; gap: 2rem; }

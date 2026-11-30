@@ -105,11 +105,20 @@
     <div class="words__stage">
       <h2 class="eyebrow" id="ueber-uns-titel">Über uns</h2>
       <p class="words__lead">Diese drei Worte beschreiben unseren Frisörsalon am besten.</p>
-      <p class="words__list">
-        <span class="word" style="--s:.06"><span class="word__ghost" aria-hidden="true">Liebe</span><span class="word__fill">Liebe</span></span>
-        <span class="word" style="--s:.34"><span class="word__ghost" aria-hidden="true">Leidenschaft</span><span class="word__fill">Leidenschaft</span></span>
-        <span class="word" style="--s:.62"><span class="word__ghost" aria-hidden="true">Können</span><span class="word__fill">Können</span></span>
-      </p>
+      <div class="words__body">
+        <figure class="frame words__photo words__photo--carmelo" style="--s:.34" data-tilt>
+          <img src="assets/img/carmelo-salon.webp" width="685" height="450" alt="Carmelo Pace steht lachend im Salon. Hinter ihm hängt ein gerahmtes Schwarz-Weiß-Foto eines Friseurs bei der Arbeit.">
+          <figcaption>Carmelo Pace<span>Friseur seit über 50 Jahren</span></figcaption>
+        </figure>
+        <figure class="frame words__photo words__photo--salon" style="--s:.62; --d:160ms" data-tilt>
+          <img src="assets/img/salon-empfang.webp" width="895" height="432" alt="Blick in den Salon: zwei schwarze Waschplätze vorn, dahinter die Bedienplätze mit Spiegeln und der Empfang am Fenster.">
+        </figure>
+        <p class="words__list">
+          <span class="word" style="--s:.06"><span class="word__ghost" aria-hidden="true">Liebe</span><span class="word__fill">Liebe</span></span>
+          <span class="word" style="--s:.34"><span class="word__ghost" aria-hidden="true">Leidenschaft</span><span class="word__fill">Leidenschaft</span></span>
+          <span class="word" style="--s:.62"><span class="word__ghost" aria-hidden="true">Können</span><span class="word__fill">Können</span></span>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -119,7 +128,7 @@
       <div class="about__side">
         <p class="about__year" data-p="view" aria-hidden="true">1989</p>
         <figure class="frame about__photo-a" data-p="view" data-tilt>
-          <img src="assets/img/salon-empfang.webp" width="895" height="432" alt="Blick in den Salon: zwei schwarze Waschplätze vorn, dahinter die Bedienplätze mit Spiegeln und der Empfang am Fenster." loading="lazy">
+          <img src="assets/img/salon-plaetze.webp" width="826" height="404" alt="Die Bedienplätze im Salon mit Spiegelwand, schwarzen Stühlen und dem Empfangstresen im Hintergrund." loading="lazy">
         </figure>
       </div>
 
@@ -128,11 +137,7 @@
         <p data-p="read" data-scrub>Wir sind ein italienisch-portugiesisches Familienunternehmen mit Herz und Tradition.</p>
         <p data-p="read" data-scrub>Was uns ausmacht? Kreativer Perfektionismus inspiriert von ehrlichem Handwerk.</p>
         <p data-p="read" data-scrub>Es ist diese einzigartige Mischung aus Kreativität, Disziplin und Persönlichkeit, was unsere Kundinnen und Kunden an uns schätzen, lieben und uns deswegen seit über 35 Jahren treu geblieben sind. Auch in der zweiten Generation versuchen wir die familiäre Atmosphäre und das Können fortzuführen.</p>
-        <p class="about__quote reveal">„Friseure machen die Welt stetig ein bisschen schöner: einen Haarschnitt nach dem anderen!“</p>
-
-        <figure class="frame about__photo-b" data-p="view" data-tilt>
-          <img src="assets/img/salon-plaetze.webp" width="826" height="404" alt="Die Bedienplätze im Salon mit Spiegelwand, schwarzen Stühlen und dem Empfangstresen im Hintergrund." loading="lazy">
-        </figure>
+        <p class="about__quote reveal">„Friseure machen die Welt stetig ein bisschen schöner&nbsp;– einen Haarschnitt nach dem anderen!“</p>
       </div>
     </div>
   </section>
@@ -276,7 +281,16 @@
   <section class="rating" aria-label="Bewertungen">
     <div class="wrap rating__inner reveal">
       <p class="rating__score" aria-hidden="true">5,0</p>
-      <p class="rating__text"><span class="visually-hidden">5,0 </span>von 5 Sternen aus 95 verifizierten Bewertungen auf Salonkee.<br><a href="https://salonkee.de/salon/carmelo" target="_blank" rel="noopener">Bewertungen lesen</a></p>
+      <div class="rating__body">
+        <p class="stars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.57l-6.18 3.24L7 13.93 2 9.06l6.91-1z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.57l-6.18 3.24L7 13.93 2 9.06l6.91-1z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.57l-6.18 3.24L7 13.93 2 9.06l6.91-1z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.57l-6.18 3.24L7 13.93 2 9.06l6.91-1z"/></svg>
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.8l3.09 6.26 6.91 1-5 4.87 1.18 6.88L12 17.57l-6.18 3.24L7 13.93 2 9.06l6.91-1z"/></svg>
+        </p>
+        <p class="rating__text"><span class="visually-hidden">5,0 </span>von 5 Sternen aus 95 verifizierten Bewertungen auf Salonkee.<br><a href="https://salonkee.de/salon/carmelo" target="_blank" rel="noopener">Bewertungen lesen</a></p>
+      </div>
     </div>
   </section>
 
@@ -327,7 +341,7 @@
   <!-- ============================================================ SCHLUSS -->
   <section class="closing" aria-label="Zum Schluss">
     <div class="wrap">
-      <blockquote class="closing__quote" data-words>Friseure machen die Welt stetig ein bisschen schöner: einen Haarschnitt nach dem anderen!</blockquote>
+      <blockquote class="closing__quote" data-words>Friseure machen die Welt stetig ein bisschen schöner – einen Haarschnitt nach dem anderen!</blockquote>
       <div class="closing__cta reveal">
         <a class="btn btn--light" href="https://salonkee.de/salon/carmelo" target="_blank" rel="noopener" data-magnet>Termin buchen</a>
         <a class="link-phone link-phone--light" href="tel:+492215105844">0221 5105844</a>
