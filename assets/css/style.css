@@ -630,7 +630,9 @@ button { font: inherit; color: inherit; }
 }
 .frame:hover img { filter: grayscale(0) contrast(1); }
 
-.about__photo-a { --rot: -1.4deg; --shift: -40px; }
+.about__photo-a { --rot: -1.4deg; --shift: -40px; width: 78%; }
+/* Wird farbig, sobald das Foto beim Scrollen in die Bildmitte kommt (auch ohne Maus, also am Handy). */
+.about__photo-a img { filter: grayscale(calc(1 - clamp(0, calc((var(--p) - 0.28) / 0.2), 1))) contrast(1.05); }
 
 .frame--print {
   --rot: -2.4deg;
@@ -1172,7 +1174,7 @@ button { font: inherit; color: inherit; }
   .contact__grid { grid-template-columns: 1fr; }
 
   .about__year { margin-bottom: 2rem; }
-  .about__photo-a { margin-bottom: 1rem; }
+  .about__photo-a { margin-bottom: 1rem; width: 86%; }
 
   .family__photo { width: min(78%, 22rem); }
   .values { grid-template-columns: 1fr; gap: 2rem; }
