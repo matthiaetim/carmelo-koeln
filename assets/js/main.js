@@ -222,7 +222,7 @@
         el.style.transition = 'color .4s, translate .15s';
       });
       el.addEventListener('pointerleave', function () {
-        el.style.transition = 'color .4s, translate .7s cubic-bezier(.34,1.45,.5,1)';
+        el.style.transition = 'color .4s, translate .7s cubic-bezier(.22,1,.36,1)';
         el.style.translate = '0px 0px';
       });
     });

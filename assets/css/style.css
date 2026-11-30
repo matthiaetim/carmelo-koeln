@@ -805,8 +805,8 @@ button { font: inherit; color: inherit; }
   gap: 1.5rem;
   padding: 1.2rem 0;
   border-bottom: 1px solid var(--line);
-  transition: padding 0.45s var(--ease);
 }
+.row dt, .row dd { transition: translate 0.45s var(--ease); }
 .row::after {
   content: "";
   position: absolute;
@@ -834,7 +834,8 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 @media (hover: hover) {
-  .row:hover { padding-left: 0.9rem; padding-right: 0.9rem; }
+  .row:hover dt { translate: 0.9rem 0; }
+  .row:hover dd { translate: -0.9rem 0; }
   .row:hover::after { scale: 1 1; }
 }
 .panel.is-active .row { animation: row-in 0.7s var(--ease) both; }
@@ -1030,21 +1031,19 @@ button { font: inherit; color: inherit; }
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s, width 0.4s var(--ease), height 0.4s var(--ease), margin 0.4s var(--ease), background-color 0.4s, border-color 0.4s;
+  transition: opacity 0.3s, scale 0.4s var(--ease), background-color 0.4s, border-color 0.4s;
 }
 .cursor.is-on { opacity: 1; }
 .cursor.is-link {
-  width: 68px; height: 68px;
-  margin: -34px 0 0 -34px;
+  scale: 1.7;
   background: rgba(194, 158, 117, 0.22);
 }
 .cursor.is-photo {
-  width: 96px; height: 96px;
-  margin: -48px 0 0 -48px;
+  scale: 2.4;
   border-color: var(--white);
   background: rgba(255, 255, 255, 0.12);
 }
-.cursor.is-down { border-width: 2px; }
+.cursor.is-down { background: rgba(194, 158, 117, 0.35); }
 
 /* ------------------------------------------------------- Rechtliche Seiten -- */
 
